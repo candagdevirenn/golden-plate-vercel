@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* KEYF-İ ALEM — Sıcak mocha tema
+   Derin sepia base + krem yüzey + amber accent.
+   Ne karanlık, ne beyaz. Davetkar ve ferah.
+*/
+
+@layer base {
+  :root {
+    /* Sıcak mocha base */
+    --background: 30 18% 16%;
+    --foreground: 36 38% 92%;
+
+    --surface: 28 16% 20%;
+    --surface-elevated: 30 18% 24%;
+
+    --card: 28 16% 20%;
+    --card-foreground: 36 38% 92%;
+
+    --popover: 30 18% 22%;
+    --popover-foreground: 36 38% 92%;
+
+    /* Amber / honey primary */
+    --primary: 36 75% 62%;
+    --primary-foreground: 28 30% 12%;
+    --primary-glow: 40 85% 70%;
+    --primary-deep: 30 60% 38%;
+
+    /* Warm secondary */
+    --secondary: 28 18% 28%;
+    --secondary-foreground: 36 38% 92%;
+
+    --muted: 28 14% 26%;
+    --muted-foreground: 34 22% 72%;
+
+    --accent: 18 65% 52%;
+    --accent-foreground: 36 38% 95%;
+
+    --destructive: 0 70% 52%;
+    --destructive-foreground: 36 38% 95%;
+
+    --border: 30 14% 30%;
+    --input: 28 14% 24%;
+    --ring: 36 75% 62%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(40 85% 70%) 0%, hsl(36 75% 58%) 55%, hsl(28 60% 40%) 100%);
+    --gradient-warm: linear-gradient(180deg, hsl(30 18% 16%) 0%, hsl(28 16% 20%) 100%);
+    --gradient-radial-gold: radial-gradient(circle at 50% 50%, hsl(36 75% 62% / 0.18) 0%, transparent 65%);
+    --gradient-hero: linear-gradient(180deg, hsl(30 18% 16% / 0) 0%, hsl(30 18% 16% / 0.55) 60%, hsl(30 18% 16%) 100%);
+    --gradient-cream: linear-gradient(135deg, hsl(30 20% 22%) 0%, hsl(28 16% 18%) 100%);
+
+    /* Shadows — sıcak, derin ama yumuşak */
+    --shadow-elegant: 0 25px 60px -25px hsl(20 30% 4% / 0.55);
+    --shadow-gold: 0 12px 40px -12px hsl(36 75% 50% / 0.4);
+    --shadow-glow: 0 0 60px hsl(40 85% 70% / 0.3);
+    --shadow-card: 0 8px 28px -10px hsl(20 30% 4% / 0.4);
+    --shadow-soft: 0 2px 14px -4px hsl(20 30% 4% / 0.35);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-elegant: cubic-bezier(0.65, 0, 0.35, 1);
+
+    /* Sidebar */
+    --sidebar-background: 28 16% 20%;
+    --sidebar-foreground: 36 38% 92%;
+    --sidebar-primary: 36 75% 62%;
+    --sidebar-primary-foreground: 28 30% 12%;
+    --sidebar-accent: 28 18% 28%;
+    --sidebar-accent-foreground: 36 38% 92%;
+    --sidebar-border: 30 14% 30%;
+    --sidebar-ring: 36 75% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    background-image:
+      radial-gradient(circle at 12% 0%, hsl(36 75% 62% / 0.08), transparent 45%),
+      radial-gradient(circle at 88% 100%, hsl(18 65% 52% / 0.07), transparent 45%);
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Cormorant Garamond', serif;
+    @apply tracking-tight;
+    color: hsl(var(--foreground));
+  }
+
+  .font-display {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.08em;
+  }
+
+  .font-serif {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
+    color: hsl(var(--primary-foreground));
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--background)); }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.4);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary) / 0.65); }
+}
+
+@layer components {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+
+  .gold-divider {
+    @apply inline-flex items-center gap-3 text-primary;
+  }
+  .gold-divider::before,
+  .gold-divider::after {
+    content: '';
+    @apply h-px w-10 bg-primary/55;
+  }
+
+  .glass-card {
+    background: hsl(var(--surface) / 0.65);
+    backdrop-filter: blur(14px);
+    border: 1px solid hsl(var(--border) / 0.7);
+  }
+
+  .hover-lift {
+    transition: transform 0.5s var(--transition-smooth), box-shadow 0.5s var(--transition-smooth);
+  }
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .trust-pill {
+    @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface-elevated/85 backdrop-blur-sm border border-border/80 shadow-soft text-foreground/85;
+  }
+
+  /* ============================================================
+     SPACING SYSTEM — tüm sayfalarda tutarlı ferahlık
+     section-y     : standart section dikey ritim
+     section-y-lg  : geniş nefesli sectionlar (CTA, hero alt)
+     section-y-sm  : kompakt sectionlar (counters, trustbar)
+     section-gap   : section başlığı ile içerik ızgarası arası
+     stack         : içerik bloklarını dikey istifleyen boşluk
+     card-pad      : standart kart iç boşluğu
+     card-pad-lg   : geniş kart (form, info paneli) iç boşluğu
+     ============================================================ */
+  .section-y     { @apply py-24 md:py-32; }
+  .section-y-lg  { @apply py-28 md:py-40; }
+  .section-y-sm  { @apply py-16 md:py-20; }
+  .section-gap   { @apply mt-14 md:mt-20; }
+  .stack-lg      { @apply space-y-6 md:space-y-8; }
+  .grid-gap      { @apply gap-6 md:gap-8; }
+  .card-pad      { @apply p-7 md:p-9; }
+  .card-pad-lg   { @apply p-8 md:p-12; }
+  .header-stack-sm { @apply mb-12 md:mb-16; }
+}
+
+@layer utilities {
+  .animate-fade-up { animation: fade-up 0.8s var(--transition-smooth) both; }
+  .animate-fade-in-slow { animation: fade-in 1.2s ease-out both; }
+  .animate-shimmer { background-size: 200% 100%; animation: shimmer 3s linear infinite; }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-marquee { animation: marquee 35s linear infinite; }
+  .animate-pulse-soft { animation: pulse-soft 2.4s ease-in-out infinite; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes pulse-soft { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.92); } }
